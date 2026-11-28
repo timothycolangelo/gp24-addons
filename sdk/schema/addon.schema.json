@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotoGP 24 Addon Framework manifest (addon.json)",
+  "type": "object",
+  "required": ["id", "name", "version", "game"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,63}$", "description": "Globally unique addon id." },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-+][0-9A-Za-z.-]+)?$" },
+    "author": { "type": "string" },
+    "description": { "type": "string" },
+    "game": { "const": "motogp24" },
+    "api_version": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "entry": { "type": "string", "default": "scripts/main.lua", "not": { "pattern": "\\.\\." } },
+    "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } }
+  },
+  "$defs": {
+    "parameter": {
+      "type": "object",
+      "required": ["id", "type", "default"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]{1,64}$" },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "type": { "enum": ["bool", "int", "float", "enum", "text"] },
+        "default": {},
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number", "exclusiveMinimum": 0 },
+        "options": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "bool" } } }, "then": { "properties": { "default": { "type": "boolean" } } } },
+        { "if": { "properties": { "type": { "const": "int" } } }, "then": { "properties": { "default": { "type": "integer" } } } },
+        { "if": { "properties": { "type": { "const": "float" } } }, "then": { "properties": { "default": { "type": "number" } } } },
+        { "if": { "properties": { "type": { "const": "text" } } }, "then": { "properties": { "default": { "type": "string" } } } },
+        { "if": { "properties": { "type": { "const": "enum" } } }, "then": { "required": ["options"], "properties": { "default": { "type": "string" } } } }
+      ]
+    }
+  }
+}
