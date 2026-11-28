@@ -1,0 +1,54 @@
+{
+  "$schema": "../../sdk/schema/addon.schema.json",
+  "id": "example-tyre-grip",
+  "name": "Tyre Grip Tweaks",
+  "version": "0.1.0",
+  "author": "Colangelo Designs",
+  "description": "Example addon: shows every parameter type and how to react to changes.",
+  "game": "motogp24",
+  "api_version": 1,
+  "entry": "scripts/main.lua",
+  "parameters": [
+    {
+      "id": "enabled",
+      "label": "Enabled",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "id": "grip_multiplier",
+      "label": "Grip multiplier",
+      "description": "Scales tyre grip. 1.0 is the game default.",
+      "category": "Tyres",
+      "type": "float",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 1.5,
+      "step": 0.01
+    },
+    {
+      "id": "warmup_laps",
+      "label": "Warm-up laps",
+      "category": "Tyres",
+      "type": "int",
+      "default": 1,
+      "min": 0,
+      "max": 5
+    },
+    {
+      "id": "compound_preset",
+      "label": "Compound preset",
+      "category": "Tyres",
+      "type": "enum",
+      "options": ["soft", "medium", "hard"],
+      "default": "medium"
+    },
+    {
+      "id": "log_prefix",
+      "label": "Log prefix",
+      "category": "Debug",
+      "type": "text",
+      "default": "[TyreGrip]"
+    }
+  ]
+}
